@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6b2b85" />
+  <title>El dado de Carmen</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sorpresas.css" />
+</head>
+<body>
+  <div class="sky-background" aria-hidden="true"></div>
+  <div id="floatingParticles" class="floating-particles" aria-hidden="true"></div>
+
+  <header class="surprise-hero">
+    <a class="back-link" href="index.html#contenido">← Volver al rincón principal</a>
+
+    <div class="hero-copy">
+      <span class="eyebrow">Seis posibilidades · una sola tirada</span>
+      <h1>El dado de las sorpresas</h1>
+      <p>
+        Aquí nada aparece en un orden fijo. Cada lanzamiento abre una experiencia:
+        una memoria, un juego, una razón o una pequeña forma de acompañarte.
+      </p>
+    </div>
+
+    <div class="dice-stage">
+      <button id="rollDiceBtn" class="dice-button" type="button" aria-label="Lanzar dado">
+        <span id="diceFace" class="dice-face" aria-hidden="true">⚄</span>
+        <span class="dice-label">Lanzar</span>
+      </button>
+
+      <div class="dice-copy">
+        <strong id="diceStatus">El dado todavía está pensando.</strong>
+        <span>Puede salir cualquiera de los seis secretos.</span>
+      </div>
+    </div>
+
+    <div id="developerMenu" class="developer-menu hidden" aria-label="Menú de prueba"></div>
+  </header>
+
+  <main class="surprise-main">
+    <section id="resultShell" class="result-shell hidden" aria-live="polite">
+      <div class="result-heading">
+        <div>
+          <span id="resultNumber" class="result-number">Resultado 1</span>
+          <h2 id="resultTitle">Una sorpresa</h2>
+          <p id="resultIntro"></p>
+        </div>
+
+        <button id="rollAgainBtn" class="soft-button" type="button">
+          🎲 Lanzar otra vez
+        </button>
+      </div>
+
+      <div id="experienceRoot" class="experience-root"></div>
+    </section>
+
+    <section class="possibilities-section">
+      <div class="section-heading">
+        <span class="eyebrow">Lo que puede aparecer</span>
+        <h2>Seis caminos, sin revelar el orden</h2>
+      </div>
+
+      <div class="possibility-grid">
+        <article>
+          <span>🔐</span>
+          <h3>Una fecha que abre una carta</h3>
+          <p>La memoria correcta enciende un corazón de pétalos y estrellas.</p>
+        </article>
+        <article>
+          <span>✨</span>
+          <h3>Un premio escondido</h3>
+          <p>Hay que raspar la superficie para descubrir lo que estaba debajo.</p>
+        </article>
+        <article>
+          <span>🧩</span>
+          <h3>Una imagen desordenada</h3>
+          <p>Nueve espacios, ocho piezas y un detalle que vuelve a tomar forma.</p>
+        </article>
+        <article>
+          <span>💯</span>
+          <h3>Cien razones</h3>
+          <p>No son cien copias de la misma frase, sino cien maneras distintas de mirarte.</p>
+        </article>
+        <article>
+          <span>🌸</span>
+          <h3>Un juego de memoria</h3>
+          <p>Parejas de símbolos que recuerdan gustos, momentos y sueños.</p>
+        </article>
+        <article>
+          <span>🌌</span>
+          <h3>Una constelación privada</h3>
+          <p>Cada estrella guarda una línea; juntas forman un mensaje completo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing-letter">
+      <span class="eyebrow">Después de explorar</span>
+      <h2>La razón de este espacio</h2>
+      <p>
+        No construí este lugar para que sintieras que debes responder algo,
+        elegir algo o cargar con lo que yo siento. Lo construí porque conocerte
+        despertó en mí una forma distinta de prestar atención: recordar tus gustos,
+        imaginar tus sueños, escuchar tus cansancios y convertir pequeños detalles
+        en código, palabras y juegos.
+      </p>
+      <p>
+        Tal vez una página no pueda contener completamente lo que una persona inspira,
+        pero sí puede guardar la paciencia con la que fue hecha. Cada botón, cada carta,
+        cada canción y cada sorpresa intenta decir lo mismo sin repetirse:
+        coincidir contigo tuvo significado para mí.
+      </p>
+      <p class="signature">— Darwin</p>
+    </section>
+  </main>
+
+  <canvas id="heartCanvas" class="heart-canvas hidden" aria-hidden="true"></canvas>
+
+  <audio id="diceAudio" preload="auto">
+    <source src="assets/audio/ruleta.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="sorpresas.js"></script>
+</body>
+</html>

@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carmen</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="background-layer"></div>
+  <div id="petals-container"></div>
+
+  <!-- PORTADA -->
+  <header class="hero" id="hero">
+    <div class="hero-content">
+      <h1>Bienvenida, Carmen 🌸</h1>
+      <p>Hay lugares que existen... porque alguien los imaginó. Este nació pensando en ti.</p>
+
+      <div class="hero-actions">
+        <button id="btnMusic" class="btn-secondary">Activar música</button>
+        <button id="btnEntrar" class="btn-primary">Entrar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="contenido" class="hidden">
+
+    <section class="section section-profile" id="profile">
+      <div class="profile-header card">
+        <div class="profile-image">
+          👩‍⚕️
+        </div>
+
+        <div class="profile-info">
+          <h2>Carmen</h2>
+          <p>Enfermera · Rosa y morado · Días nublados</p>
+
+          <div class="profile-actions">
+            <button class="tab-btn active" data-target="panel-about">Un poco de ti</button>
+            <button class="tab-btn" data-target="panel-details">Detalles cotidianos</button>
+            <button class="tab-btn" data-target="panel-reasons">Razones</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL: UN POCO DE TI -->
+      <div class="panel-content active" id="panel-about">
+        <div class="cards-grid">
+          <button class="info-card" data-action="rosa">🌸 Rosa</button>
+          <button class="info-card" data-action="morado">💜 Morado</button>
+          <button class="info-card" data-action="nublado">☁️ Día nublado</button>
+          <button class="info-card" data-action="otono">🍂 Otoño</button>
+          <button class="info-card" data-action="invierno">❄️ Invierno</button>
+          <button class="info-card" data-action="campo">🌾 Campo</button>
+        </div>
+      </div>
+
+      <!-- PANEL: DETALLES COTIDIANOS -->
+      <div class="panel-content hidden" id="panel-details">
+        <div class="cards-grid">
+          <button class="info-card" data-action="pastas">🍝 Pastas</button>
+          <button class="info-card" data-action="coca">🥤 Coca-Cola</button>
+          <button class="info-card" data-action="chocolate">🍫 Chocolate</button>
+          <button class="info-card" data-action="rosas">🌹 Rosas</button>
+        </div>
+      </div>
+
+      <!-- PANEL: RAZONES -->
+      <div class="panel-content hidden" id="panel-reasons">
+        <div class="reasons-grid">
+
+          <div class="flip-card" data-flip-card>
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="reason-number">01</span>
+                <span class="reason-title">Tu fuerza</span>
+              </div>
+              <div class="flip-card-back">
+                <p>Porque sigues de pie incluso cuando el día pesa más de la cuenta.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" data-flip-card>
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="reason-number">02</span>
+                <span class="reason-title">Tu risa</span>
+              </div>
+              <div class="flip-card-back">
+                <p>Porque hay algo en tu forma de reír que le cambia el tono al momento.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" data-flip-card>
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="reason-number">03</span>
+                <span class="reason-title">Tu calma</span>
+              </div>
+              <div class="flip-card-back">
+                <p>Porque incluso en medio del caos, tienes una forma tranquila de estar.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" data-flip-card>
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="reason-number">04</span>
+                <span class="reason-title">Tu cuidado</span>
+              </div>
+              <div class="flip-card-back">
+                <p>Porque das mucho de ti por los demás, aun cuando estás cansada.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" data-flip-card>
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="reason-number">05</span>
+                <span class="reason-title">Tu forma de ser</span>
+              </div>
+              <div class="flip-card-back">
+                <p>Porque hay cosas tuyas que no se explican fácil, pero se sienten bonitas.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" data-flip-card>
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="reason-number">06</span>
+                <span class="reason-title">Tu mundo</span>
+              </div>
+              <div class="flip-card-back">
+                <p>Porque todo lo que te gusta, sueñas y cargas te hace única.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" data-flip-card>
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <span class="reason-number">07</span>
+                <span class="reason-title">Lo que inspiras</span>
+              </div>
+              <div class="flip-card-back">
+                <p>Porque tu presencia deja ganas de cuidarte, escucharte y quedarme un rato más.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CAJA DE RESPUESTA / DETALLE EXTRA -->
+      <div class="detail-box" id="detailBox">
+        Haz clic en una tarjeta para ver algo bonito aquí.
+      </div>
+    </section>
+
+    <section class="section music-section" id="music">
+      <h2>Tu banda sonora</h2>
+
+      <div class="music-artist-grid">
+        <button class="artist-btn music-chip" data-artist="Justin Bieber">Justin Bieber</button>
+        <button class="artist-btn music-chip" data-artist="Romeo Santos">Romeo Santos</button>
+        <button class="artist-btn music-chip" data-artist="Fuerza Regida">Fuerza Regida</button>
+        <button class="artist-btn music-chip" data-artist="Aventura">Aventura</button>
+        <button class="artist-btn music-chip" data-artist="Farruko">Farruko</button>
+      </div>
+
+      <div class="music-featured-grid">
+        <button class="featured-song-btn music-track" data-track="Los Infieles">
+          ⭐ Los Infieles - Aventura
+        </button>
+
+        <button class="featured-song-btn music-track" data-track="You">
+          ⭐ You - Romeo Santos
+        </button>
+      </div>
+
+      <div class="music-actions">
+        <button id="btnMeaning" class="action-btn action-btn-primary" type="button">
+          🎲 Significado de canciones
+        </button>
+
+        <button id="btnSpotify" class="action-btn action-btn-spotify" type="button">
+          🎧 Spotify / Playlist
+        </button>
+      </div>
+    </section>
+
+    <!-- MODAL ARTISTA -->
+    <div id="artistModal" class="music-overlay hidden">
+      <div class="music-modal">
+        <button id="closeArtistModal" class="modal-close" type="button">×</button>
+
+        <div class="modal-grid">
+          <div class="modal-art">
+            <img id="artistModalImage" alt="Artista" />
+          </div>
+
+          <div class="modal-copy">
+            <h3 id="artistModalTitle"></h3>
+            <p id="artistModalStyle" class="modal-tag"></p>
+            <p id="artistModalBio"></p>
+
+            <h4>Datos curiosos</h4>
+            <ul id="artistModalFacts" class="modal-list"></ul>
+
+            <h4>Canciones / referencias</h4>
+            <ul id="artistModalSongs" class="modal-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL CANCIÓN -->
+    <div id="songModal" class="music-overlay hidden">
+      <div class="music-modal">
+        <button id="closeSongModal" class="modal-close" type="button">×</button>
+
+        <div class="modal-grid">
+          <div class="modal-art">
+            <img id="songModalImage" alt="Canción" />
+          </div>
+
+          <div class="modal-copy">
+            <h3 id="songModalTitle"></h3>
+            <p id="songModalArtist" class="modal-tag"></p>
+            <p id="songModalMeaning"></p>
+
+            <h4>Interpretación</h4>
+            <p id="songModalInterpretation"></p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL RULETA -->
+    <div id="rouletteModal" class="music-overlay hidden">
+      <div class="music-modal roulette-modal">
+        <button id="closeRouletteModal" class="modal-close" type="button">×</button>
+
+        <h3>Significado de canciones</h3>
+        <p class="modal-tag">Haz clic en la ruleta y deja que el azar haga lo suyo.</p>
+
+        <div class="roulette-stage">
+          <div class="roulette-pointer"></div>
+          <div id="rouletteWheel" class="roulette-wheel" aria-label="Ruleta musical"></div>
+          <button id="spinRoulette" class="spin-button" type="button">Clic aquí</button>
+        </div>
+
+        <div id="rouletteResult" class="roulette-result hidden"></div>
+      </div>
+    </div>
+
+      <!--=========================================
+          CINE Y SERIES
+  ==========================================-->
+
+  <section class="section entertainment-section" id="cine-series">
+
+    <div class="section-heading">
+
+      <span class="section-kicker">
+        Historias que te atrapan
+      </span>
+
+      <h2>Cine y series</h2>
+
+      <p>
+        Entre sustos, personajes intensos y mundos que dejan pensando,
+        estas son algunas de las historias que forman parte de ti.
+      </p>
+
+    </div>
+
+    <div class="screen-toolbar">
+
+      <button id="pickMovieBtn" class="screen-random-btn" type="button">
+        <span>🎲</span>
+        ¿Qué vemos hoy?
+      </button>
+
+      <p id="pickMovieText" class="screen-random-result" aria-live="polite">
+        También puedo dejar que el azar elija por nosotros.
+      </p>
+
+    </div>
+
+    <div class="screen-grid">
+
+      <button
+        class="screen-card active"
+        data-screen="conjuro"
+        type="button"
+      >
+        <span class="screen-card-number">01</span>
+
+        <span class="screen-card-icon">
+          🕯️
+        </span>
+
+        <span class="screen-card-content">
+          <strong>El Conjuro</strong>
+          <small>Terror sobrenatural</small>
+        </span>
+      </button>
+
+      <button
+        class="screen-card"
+        data-screen="insidious"
+        type="button"
+      >
+        <span class="screen-card-number">02</span>
+
+        <span class="screen-card-icon">
+          🚪
+        </span>
+
+        <span class="screen-card-content">
+          <strong>Insidious</strong>
+          <small>Misterio y miedo psicológico</small>
+        </span>
+      </button>
+
+      <button
+        class="screen-card"
+        data-screen="camino"
+        type="button"
+      >
+        <span class="screen-card-number">03</span>
+
+        <span class="screen-card-icon">
+          🌲
+        </span>
+
+        <span class="screen-card-content">
+          <strong>Camino hacia el Terror</strong>
+          <small>Tensión y supervivencia</small>
+        </span>
+      </button>
+
+      <button
+        class="screen-card"
+        data-screen="euphoria"
+        type="button"
+      >
+        <span class="screen-card-number">04</span>
+
+        <span class="screen-card-icon">
+          ✨
+        </span>
+
+        <span class="screen-card-content">
+          <strong>Euphoria</strong>
+          <small>Emociones intensas</small>
+        </span>
+      </button>
+
+      <button
+        class="screen-card"
+        data-screen="reasons"
+        type="button"
+      >
+        <span class="screen-card-number">05</span>
+
+        <span class="screen-card-icon">
+          🎧
+        </span>
+
+        <span class="screen-card-content">
+          <strong>13 Reasons Why</strong>
+          <small>Historias que dejan pensando</small>
+        </span>
+      </button>
+
+      <button
+        class="screen-card"
+        data-screen="patrick"
+        type="button"
+      >
+        <span class="screen-card-number">06</span>
+
+        <span class="screen-card-icon">
+          🎬
+        </span>
+
+        <span class="screen-card-content">
+          <strong>Patrick Wilson</strong>
+          <small>Un rostro conocido entre tus favoritas</small>
+        </span>
+      </button>
+
+    </div>
+
+    <!-- PANEL QUE CAMBIA AL PRESIONAR UNA TARJETA -->
+
+    <article
+      id="screenDetail"
+      class="screen-detail"
+      aria-live="polite"
+    >
+
+      <div class="screen-detail-visual">
+
+        <span id="screenDetailIcon" class="screen-detail-icon">
+          🕯️
+        </span>
+
+        <span id="screenDetailType" class="screen-detail-type">
+          Terror sobrenatural
+        </span>
+
+      </div>
+
+      <div class="screen-detail-content">
+
+        <p class="screen-detail-label">
+          La elegida
+        </p>
+
+        <h3 id="screenDetailTitle">
+          El Conjuro
+        </h3>
+
+        <p id="screenDetailDescription">
+          Una historia donde el miedo no depende solamente de lo que
+          aparece en la oscuridad, sino de todo lo que podría estar
+          escondiéndose detrás de ella.
+        </p>
+
+        <div class="screen-detail-columns">
+
+          <div>
+
+            <h4>Lo que me dice de ti</h4>
+
+            <p id="screenDetailCarmen">
+              Que no te conformas con historias suaves. Te gustan aquellas
+              que generan tensión, despiertan curiosidad y consiguen
+              mantenerte atenta hasta el final.
+            </p>
+
+          </div>
+
+          <div>
+
+            <h4>Plan pendiente</h4>
+
+            <p id="screenDetailPlan">
+              Verla juntos alguna noche. Tú eliges la película y yo finjo
+              que no me asusté.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!--=========================================
+                  SUEÑOS
+  ==========================================-->
+
+  <section class="section dreams-section" id="suenos">
+
+    <div class="section-heading dreams-heading">
+
+      <span class="section-kicker">
+        Todo lo que todavía te espera
+      </span>
+
+      <h2>Sueños</h2>
+
+      <p>
+        No son solamente metas escritas en una lista.
+        Son pequeñas versiones del futuro que deseo verte alcanzar.
+      </p>
+
+    </div>
+
+    <div class="dream-layout">
+
+      <div class="dream-path">
+
+        <button
+          class="dream-step active"
+          data-dream="independencia"
+          type="button"
+        >
+
+          <span class="dream-step-number">
+            01
+          </span>
+
+          <span class="dream-step-icon">
+            🏡
+          </span>
+
+          <span class="dream-step-text">
+            <strong>Independizarte</strong>
+            <small>Un espacio que se sienta completamente tuyo</small>
+          </span>
+
+        </button>
+
+        <button
+          class="dream-step"
+          data-dream="clinica"
+          type="button"
+        >
+
+          <span class="dream-step-number">
+            02
+          </span>
+
+          <span class="dream-step-icon">
+            🩺
+          </span>
+
+          <span class="dream-step-text">
+            <strong>Tu propia clínica</strong>
+            <small>Construir algo que lleve tu esfuerzo y tu nombre</small>
+          </span>
+
+        </button>
+
+        <button
+          class="dream-step"
+          data-dream="paises"
+          type="button"
+        >
+
+          <span class="dream-step-number">
+            03
+          </span>
+
+          <span class="dream-step-icon">
+            ✈️
+          </span>
+
+          <span class="dream-step-text">
+            <strong>Conocer cinco países</strong>
+            <small>Llenar tu vida de lugares y nuevas historias</small>
+          </span>
+
+        </button>
+
+        <button
+          class="dream-step"
+          data-dream="mexico"
+          type="button"
+        >
+
+          <span class="dream-step-number">
+            04
+          </span>
+
+          <span class="dream-step-icon">
+            🇲🇽
+          </span>
+
+          <span class="dream-step-text">
+            <strong>Visitar México</strong>
+            <small>Este destino no se negocia: México sí o sí</small>
+          </span>
+
+        </button>
+
+      </div>
+
+      <!-- INFORMACIÓN DEL SUEÑO SELECCIONADO -->
+
+      <article
+        id="dreamDetail"
+        class="dream-detail"
+        aria-live="polite"
+      >
+
+        <div class="dream-detail-top">
+
+          <span id="dreamDetailIcon" class="dream-detail-icon">
+            🏡
+          </span>
+
+          <div>
+
+            <p class="dream-detail-label">
+              Un sueño tuyo
+            </p>
+
+            <h3 id="dreamDetailTitle">
+              Tener tu propio espacio
+            </h3>
+
+          </div>
+
+        </div>
+
+        <p id="dreamDetailDescription" class="dream-detail-description">
+          Independizarte no sería solamente cambiar de casa.
+          Sería construir un lugar en el que puedas tomar tus propias
+          decisiones, descansar y sentir que cada rincón te pertenece.
+        </p>
+
+        <div class="dream-note">
+
+          <span>De mi parte</span>
+
+          <p id="dreamDetailMessage">
+            Deseo que algún día abras la puerta de tu propio hogar,
+            mires todo lo que conseguiste y recuerdes que cada esfuerzo
+            realmente valió la pena.
+          </p>
+
+        </div>
+
+        <button id="dreamWishBtn" class="dream-wish-btn" type="button">
+          ✨ Abrir un deseo para tu futuro
+        </button>
+
+        <div id="dreamWish" class="dream-wish hidden" aria-live="polite">
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+      <!-- =====================================================
+      REFUGIO EMOCIONAL + CARTAS + POEMAS
+      Reemplaza las antiguas secciones "¿Cómo te sientes hoy?"
+      y "Cartas" por todo este bloque.
+  ====================================================== -->
+  <section class="section emotional-sanctuary" id="emotionalSanctuary">
+    <div class="sanctuary-heading">
+      <span class="sanctuary-kicker">Un lugar para cada versión de ti</span>
+      <h2>¿Cómo te sientes hoy?</h2>
+      <p>
+        No tienes que llegar aquí solamente cuando estés bien.
+        También existe un espacio para tus días cansados, tus silencios,
+        tus dudas, tu alegría y todo aquello que a veces no sabes explicar.
+      </p>
+    </div>
+
+    <div class="sanctuary-emotions" aria-label="Selecciona cómo te sientes">
+      <button class="sanctuary-emotion-btn" data-emotion="feliz" type="button">
+        <span>😊</span><strong>Feliz</strong>
+      </button>
+      <button class="sanctuary-emotion-btn" data-emotion="triste" type="button">
+        <span>🥺</span><strong>Triste</strong>
+      </button>
+      <button class="sanctuary-emotion-btn" data-emotion="cansada" type="button">
+        <span>😴</span><strong>Cansada</strong>
+      </button>
+      <button class="sanctuary-emotion-btn" data-emotion="desanimada" type="button">
+        <span>😔</span><strong>Desanimada</strong>
+      </button>
+      <button class="sanctuary-emotion-btn" data-emotion="enojada" type="button">
+        <span>😠</span><strong>Enojada</strong>
+      </button>
+      <button class="sanctuary-emotion-btn" data-emotion="ansiosa" type="button">
+        <span>😰</span><strong>Ansiosa</strong>
+      </button>
+      <button class="sanctuary-emotion-btn" data-emotion="enamorada" type="button">
+        <span>❤️</span><strong>Enamorada</strong>
+      </button>
+      <button class="sanctuary-emotion-btn" data-emotion="vacia" type="button">
+        <span>🤍</span><strong>Vacía</strong>
+      </button>
+    </div>
+
+    <article id="sanctuaryExperience" class="sanctuary-experience hidden" aria-live="polite">
+      <div class="sanctuary-orbit" aria-hidden="true">
+        <span id="sanctuaryMoodIcon">🌸</span>
+      </div>
+
+      <div class="sanctuary-experience-content">
+        <p class="sanctuary-label">Para este momento</p>
+        <h3 id="sanctuaryMoodTitle">Estoy aquí contigo</h3>
+        <blockquote id="sanctuaryPhrase"></blockquote>
+
+        <button id="sanctuaryAnotherPhrase" class="sanctuary-soft-btn" type="button">
+          ✨ Dame otro mensaje
+        </button>
+
+        <div class="sanctuary-companion">
+          <p>¿Cómo quieres que te acompañe?</p>
+          <div class="sanctuary-companion-actions">
+            <button class="sanctuary-companion-btn active" data-support="words" type="button">
+              Necesito palabras
+            </button>
+            <button class="sanctuary-companion-btn" data-support="calm" type="button">
+              Necesito calma
+            </button>
+            <button class="sanctuary-companion-btn" data-support="near" type="button">
+              Necesito sentirte cerca
+            </button>
+          </div>
+
+          <div id="sanctuarySupportContent" class="sanctuary-support-content"></div>
+        </div>
+
+        <div class="sanctuary-letter-callout">
+          <span class="sanctuary-seal">💌</span>
+          <div>
+            <small>Guardé algo para este momento</small>
+            <strong id="sanctuaryLetterName">Hay una carta esperándote</strong>
+          </div>
+          <button id="sanctuaryOpenLetter" type="button">Abrir carta</button>
+        </div>
+      </div>
+    </article>
+
+    <div class="emotion-garden-card">
+      <div class="emotion-garden-copy">
+        <span class="sanctuary-kicker">El jardín de tus días</span>
+        <h3>Aquí también florecen los días difíciles</h3>
+        <p>
+          Cada emoción deja una pequeña flor. No para vigilar lo que sientes,
+          sino para recordar que todas tus versiones merecen un lugar.
+        </p>
+      </div>
+      <div id="emotionGarden" class="emotion-garden" aria-live="polite"></div>
+    </div>
+
+    <div class="letters-heading">
+      <span class="sanctuary-kicker">Correspondencia reservada</span>
+      <h3>Cartas para cuando las necesites</h3>
+      <p>
+        No están ordenadas por importancia. Cada sobre existe para un momento distinto.
+        Abre solamente el que hoy tenga algo que decirte.
+      </p>
+    </div>
+
+    <div class="letters-vault">
+      <button class="antique-envelope" data-letter="triste" type="button">
+        <span class="envelope-flap"></span><span class="envelope-pocket"></span>
+        <span class="envelope-seal">🌧️</span>
+        <span class="envelope-title">Cuando estés triste</span>
+      </button>
+
+      <button class="antique-envelope" data-letter="dormir" type="button">
+        <span class="envelope-flap"></span><span class="envelope-pocket"></span>
+        <span class="envelope-seal">🌙</span>
+        <span class="envelope-title">Cuando no puedas dormir</span>
+      </button>
+
+      <button class="antique-envelope" data-letter="abrazo" type="button">
+        <span class="envelope-flap"></span><span class="envelope-pocket"></span>
+        <span class="envelope-seal">🫂</span>
+        <span class="envelope-title">Cuando necesites un abrazo</span>
+      </button>
+
+      <button class="antique-envelope" data-letter="dudas" type="button">
+        <span class="envelope-flap"></span><span class="envelope-pocket"></span>
+        <span class="envelope-seal">✨</span>
+        <span class="envelope-title">Cuando dudes de ti</span>
+      </button>
+
+      <button class="antique-envelope" data-letter="enojada" type="button">
+        <span class="envelope-flap"></span><span class="envelope-pocket"></span>
+        <span class="envelope-seal">🕊️</span>
+        <span class="envelope-title">Cuando estés enojada conmigo</span>
+      </button>
+
+      <button class="antique-envelope" data-letter="sola" type="button">
+        <span class="envelope-flap"></span><span class="envelope-pocket"></span>
+        <span class="envelope-seal">🤍</span>
+        <span class="envelope-title">Cuando te sientas sola</span>
+      </button>
+
+      <button class="antique-envelope" data-letter="feliz" type="button">
+        <span class="envelope-flap"></span><span class="envelope-pocket"></span>
+        <span class="envelope-seal">☀️</span>
+        <span class="envelope-title">Cuando estés feliz</span>
+      </button>
+
+      <button class="antique-envelope" data-letter="extranar" type="button">
+        <span class="envelope-flap"></span><span class="envelope-pocket"></span>
+        <span class="envelope-seal">🌹</span>
+        <span class="envelope-title">Cuando me extrañes</span>
+      </button>
+    </div>
+
+    <div class="poetry-room">
+      <div class="poetry-room-heading">
+        <div>
+          <span class="sanctuary-kicker">Poemas que se acercan a ti</span>
+          <h3>Lo que otros escribieron y yo relacioné contigo</h3>
+          <p>
+           Aquí conviven poemas conocidos, fragmentos que encontré
+           y cinco espacios que algún día llenaré con palabras completamente mías.
+           Algunos hablan con ternura; otros prefieren hacerlo entre fuego,
+           deseo, fe y esa clase de peligro que también puede sentirse hermoso.
+          </p>
+        </div>
+        <div class="poetry-filters" aria-label="Filtrar poemas">
+          <button class="poetry-filter active" data-poetry-filter="todos" type="button">Todos</button>
+          <button class="poetry-filter" data-poetry-filter="ternura" type="button">Ternura</button>
+          <button class="poetry-filter" data-poetry-filter="complicidad" type="button">Complicidad</button>
+          <button class="poetry-filter" data-poetry-filter="deseo" type="button">Deseo</button>
+          <button
+             class="poetry-filter poetry-filter-fire"
+             data-poetry-filter="fuego"
+             type="button"
+          >
+            🔥 Devociones de fuego
+          </button>
+
+          <button class="poetry-filter" data-poetry-filter="ausencia" type="button">Ausencia</button>
+        </div>
+      </div>
+
+      <div id="poetryShelf" class="poetry-shelf"></div>
+    </div>
+  </section>
+
+  <!-- MODAL DE CARTA -->
+  <div id="letterModal" class="letter-modal hidden" role="dialog" aria-modal="true" aria-labelledby="letterModalTitle">
+    <div class="letter-modal-backdrop" data-close-letter></div>
+    <div class="letter-modal-stage">
+      <button class="letter-modal-close" data-close-letter type="button" aria-label="Cerrar carta">×</button>
+      <article class="antique-letter-paper">
+        <div class="paper-stain paper-stain-one"></div>
+        <div class="paper-stain paper-stain-two"></div>
+        <p id="letterModalDate" class="letter-date"></p>
+        <h3 id="letterModalTitle"></h3>
+        <p id="letterModalSubtitle" class="letter-subtitle"></p>
+        <div id="letterModalBody" class="letter-body"></div>
+        <div id="letterModalMedia" class="letter-media"></div>
+        <p class="letter-signature">Con cariño,<br><strong>Darwin</strong></p>
+      </article>
+    </div>
+  </div>
+
+  <!-- MODAL DE POEMA -->
+  <div id="poetryModal" class="poetry-modal hidden" role="dialog" aria-modal="true" aria-labelledby="poetryModalTitle">
+    <div class="poetry-modal-backdrop" data-close-poetry></div>
+    <article class="poetry-modal-card">
+      <button class="poetry-modal-close" data-close-poetry type="button" aria-label="Cerrar poema">×</button>
+      <span id="poetryModalTheme" class="poetry-modal-theme"></span>
+      <h3 id="poetryModalTitle"></h3>
+      <p id="poetryModalAuthor" class="poetry-modal-author"></p>
+
+      <div class="poetry-divider">❦</div>
+
+      <section
+        id="poetryTextSection"
+        class="poetry-text-section"
+      > 
+        <h4>Fragmento</h4>
+
+        <blockquote
+          id="poetryModalText"
+          class="poetry-modal-text"
+        ></blockquote>
+      </section>
+      <h4>Por qué lo relaciono contigo</h4>
+      <p id="poetryModalWhy"></p>
+      <h4>Mi lectura personal</h4>
+      <p id="poetryModalBridge"></p>
+      <p class="poetry-copyright-note">
+       Los fragmentos recopilados aparecen con autor por identificar.
+       Cuando conozca su autoría, será añadida. Los poemas protegidos
+       permanecen representados mediante interpretaciones, y mis futuros
+       poemas podrán aparecer completos.
+      </p>
+    </article>
+  </div>
+
+    <section class="section">
+      <h2>Caja sorpresa</h2>
+      <button id="btnSorpresa" class="btn-primary">Abrir sorpresa</button>
+      <div id="sorpresaBox" class="message-box"></div>
+    </section>
+
+    <footer class="footer">
+      Gracias por recorrer este pequeño rincón. Quizá nunca sea perfecto... pero fue hecho pensando en alguien muy especial. 🌸
+    </footer>
+
+  </main>
+
+  <audio id="ambientAudio" loop>
+    <source src="assets/audio/ambiente.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>

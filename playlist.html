@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Nuestra Playlist</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="playlist.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="logo" href="playlist.html" aria-label="Inicio de la playlist">
+        <i class="fa-brands fa-spotify"></i>
+        <span>Playlist</span>
+      </a>
+
+      <nav aria-label="Navegación de la playlist">
+        <button class="menu-btn active" data-section="home" type="button">
+          <i class="fa-solid fa-house"></i>
+          <span>Inicio</span>
+        </button>
+
+        <button class="menu-btn" data-section="artists" type="button">
+          <i class="fa-solid fa-microphone"></i>
+          <span>Artistas favoritos</span>
+        </button>
+
+        <button class="menu-btn" data-section="featured" type="button">
+          <i class="fa-solid fa-heart"></i>
+          <span>Canciones importantes</span>
+        </button>
+
+        <button class="menu-btn" data-section="playlist" type="button">
+          <i class="fa-solid fa-music"></i>
+          <span>Las 27 canciones</span>
+        </button>
+      </nav>
+
+      <a class="back-home" href="index.html">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Volver a la página principal</span>
+      </a>
+    </aside>
+
+    <main class="content">
+      <section class="hero" id="homeSection">
+        <div class="hero-overlay">
+          <span class="hero-tag">Playlist especial</span>
+          <h1>Las canciones que siempre me harán pensar en ti</h1>
+          <p>Algunas canciones simplemente suenan. Otras terminan contando una historia.</p>
+
+          <div class="hero-buttons">
+            <button id="playAll" class="play-all" type="button">
+              <i class="fa-solid fa-play"></i>
+              Reproducir playlist
+            </button>
+            <button id="shuffleAll" class="shuffle" type="button">
+              <i class="fa-solid fa-shuffle"></i>
+              Aleatorio
+            </button>
+            <button id="verifyCatalog" class="shuffle" type="button">
+              <i class="fa-solid fa-circle-check"></i>
+              Comprobar las 27
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <h3 id="songsStat">27</h3>
+              <span>Canciones</span>
+            </div>
+            <div>
+              <h3 id="artistsStat">17</h3>
+              <span>Artistas</span>
+            </div>
+            <div>
+              <h3>∞</h3>
+              <span>Recuerdos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="artistsSection">
+        <div class="section-title">
+          <div>
+            <span class="eyebrow">Su música</span>
+            <h2>Artistas favoritos</h2>
+          </div>
+          <span class="section-count" id="artistCount"></span>
+        </div>
+        <div id="artistsContainer" class="cards-grid"></div>
+      </section>
+
+      <section class="section artist-detail hidden" id="artistDetailSection" aria-live="polite">
+        <button id="backToArtists" class="back-button" type="button">
+          <i class="fa-solid fa-arrow-left"></i>
+          Volver a artistas
+        </button>
+
+        <div class="artist-detail-header">
+          <img id="artistDetailCover" src="assets/img/justin-bieber.jpg" alt="Portada del artista">
+          <div>
+            <span class="eyebrow">Artista favorito</span>
+            <h2 id="artistDetailName">Artista</h2>
+            <p id="artistDetailMeta">5 canciones</p>
+          </div>
+        </div>
+
+        <div id="artistSongsContainer" class="song-list"></div>
+      </section>
+
+      <section class="section" id="featuredSection">
+        <div class="section-title">
+          <div>
+            <span class="eyebrow">Las esenciales</span>
+            <h2>Canciones importantes</h2>
+          </div>
+        </div>
+        <div id="importantContainer" class="featured-grid"></div>
+      </section>
+
+      <section class="section" id="playlistSection">
+        <div class="section-title">
+          <div>
+            <span class="eyebrow">Dedicatorias</span>
+            <h2>Las 27 canciones que relaciono contigo</h2>
+          </div>
+        </div>
+
+        <p class="playlist-description">
+          Esta es la selección de 27 canciones que relaciono contigo. El reproductor prueba automáticamente versiones alternativas de YouTube cuando una fuente deja de estar disponible.
+        </p>
+        <div id="playlistContainer" class="song-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <aside id="videoPanel" class="video-panel hidden" aria-live="polite">
+    <div class="video-panel-header">
+      <div>
+        <span>Reproduciendo desde YouTube</span>
+        <strong id="videoPanelTitle">Selecciona una canción</strong>
+      </div>
+      <button id="closeVideoPanel" type="button" aria-label="Detener y cerrar reproductor">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div id="youtubeFrame" class="youtube-frame">
+      <div id="youtube-player"></div>
+    </div>
+
+    <div id="unavailableCard" class="unavailable-card hidden" role="status">
+      <div class="unavailable-visual">
+        <img id="unavailableCover" src="assets/img/music-placeholder.jpg" alt="Portada de la canción no disponible">
+        <span class="unavailable-icon" aria-hidden="true">
+          <i class="fa-solid fa-circle-exclamation"></i>
+        </span>
+      </div>
+      <span class="unavailable-kicker">Reproducción externa necesaria</span>
+      <h3 id="unavailableTitle">Esta canción no puede reproducirse aquí</h3>
+      <p id="unavailableMessage">YouTube no permite insertar esta versión en páginas externas. Puedes abrirla directamente o continuar con la siguiente canción.</p>
+    </div>
+
+    <p id="playerStatus" class="player-status">El reproductor se está preparando…</p>
+
+    <div id="playerActions" class="player-actions hidden">
+      <a id="openInYouTube" class="youtube-link" href="#" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-youtube"></i>
+        Abrir en YouTube
+      </a>
+      <button id="skipUnavailable" class="skip-unavailable" type="button">
+        <i class="fa-solid fa-forward-step"></i>
+        Siguiente canción
+      </button>
+    </div>
+  </aside>
+
+  <footer class="player">
+    <div class="player-left">
+      <img id="player-cover" src="assets/img/music-placeholder.jpg" alt="Portada de la canción">
+      <div class="player-copy">
+        <h4 id="player-title">Ninguna canción</h4>
+        <span id="player-artist">—</span>
+      </div>
+    </div>
+
+    <div class="player-center">
+      <button id="btn-prev" class="player-control" type="button" aria-label="Canción anterior">
+        <i class="fa-solid fa-backward-step"></i>
+      </button>
+      <button id="btn-play" class="play-circle" type="button" aria-label="Reproducir o pausar">
+        <i class="fa-solid fa-play"></i>
+      </button>
+      <button id="btn-next" class="player-control" type="button" aria-label="Canción siguiente">
+        <i class="fa-solid fa-forward-step"></i>
+      </button>
+    </div>
+
+    <div class="player-right">
+      <span id="queueLabel">Playlist para Carmen</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="playlist.js"></script>
+</body>
+</html>

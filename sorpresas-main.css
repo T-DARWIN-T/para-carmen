@@ -1,0 +1,131 @@
+/* =========================================================
+   MEJORA DE LA CAJA SORPRESA Y DEL MENSAJE FINAL
+   Este archivo se carga automáticamente desde app.js.
+========================================================= */
+
+.surprise-launch-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(28px, 5vw, 58px) !important;
+  border: 1px solid rgba(106, 52, 124, 0.14);
+  border-radius: 34px !important;
+  background:
+    linear-gradient(135deg, rgba(255, 242, 250, .94), rgba(239, 226, 255, .91)),
+    url("https://images.unsplash.com/photo-1710399584030-e4db9111c68b?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000");
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 22px 58px rgba(78, 32, 92, .17);
+}
+
+.surprise-launch-section::before,
+.surprise-launch-section::after {
+  content: "✦";
+  position: absolute;
+  z-index: -1;
+  color: rgba(145, 77, 172, .18);
+  font-size: clamp(5rem, 14vw, 10rem);
+}
+
+.surprise-launch-section::before {
+  top: -30px;
+  right: 7%;
+  transform: rotate(16deg);
+}
+
+.surprise-launch-section::after {
+  left: 3%;
+  bottom: -52px;
+  transform: rotate(-15deg);
+}
+
+.surprise-launch-section h2 {
+  position: relative;
+  z-index: 1;
+}
+
+#btnSorpresa.surprise-dice-launcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: min(100%, 290px);
+  padding: 15px 24px;
+  border-radius: 999px;
+  box-shadow: 0 15px 32px rgba(120, 53, 137, .26);
+  background: linear-gradient(135deg, #d969a9, #8750aa);
+}
+
+#btnSorpresa.surprise-dice-launcher:hover {
+  transform: translateY(-3px);
+}
+
+#btnSorpresa .dice-icon {
+  display: inline-block;
+  font-size: 1.35rem;
+  animation: mainDiceFloat 2s ease-in-out infinite;
+}
+
+.surprise-launch-section #sorpresaBox {
+  min-height: 0;
+  margin-top: 15px;
+  padding: 17px 19px;
+  border-radius: 20px;
+  color: #60496a;
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(106,52,124,.1);
+  line-height: 1.7;
+  backdrop-filter: blur(10px);
+}
+
+.final-love-footer {
+  position: relative;
+  max-width: 960px;
+  margin: 80px auto 35px !important;
+  padding: clamp(30px, 6vw, 64px) !important;
+  border-radius: 36px;
+  text-align: center;
+  color: #57405d !important;
+  background:
+    linear-gradient(rgba(255,252,248,.94), rgba(255,247,252,.95)),
+    repeating-linear-gradient(0deg, rgba(116,66,86,.03) 0 1px, transparent 1px 26px);
+  border: 1px solid rgba(115,65,129,.14);
+  box-shadow: 0 24px 65px rgba(70,29,82,.17);
+}
+
+.final-love-footer::before {
+  content: "Una última cosa";
+  display: block;
+  margin-bottom: 10px;
+  color: #a33c75;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.final-love-footer h2 {
+  margin: 0 0 18px;
+  color: #60307a;
+  font-family: "Caveat", cursive;
+  font-size: clamp(2.8rem, 7vw, 4.8rem);
+  line-height: 1;
+}
+
+.final-love-footer p {
+  max-width: 780px;
+  margin: 0 auto 15px;
+  line-height: 1.9;
+}
+
+.final-love-footer .footer-signature {
+  margin-top: 22px;
+  color: #a33c75;
+  font-family: "Caveat", cursive;
+  font-size: 2.2rem;
+}
+
+@keyframes mainDiceFloat {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-3px) rotate(12deg); }
+}
